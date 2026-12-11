@@ -51,7 +51,7 @@ configurado 'Token do Telegram' BOT_TOKEN ../inemaccbot/.env
 configurado 'Lista de chats' ALLOWED_CHAT_IDS ../inemaccbot/.env
 configurado 'Senha do painel' X3_PAINEL_SENHA .env
 configurado 'IDs do avatar' HEYGEN_AVATAR_ID .env
-caixa_home="$(campo .env INEMA_HOME_CAIXA)"; caixa_home="${caixa_home:-/home/inema}"
+caixa_home="$(campo .env INEMA_HOME_CAIXA)"; caixa_home="${caixa_home:-/home/arckhe}"
 fixo="$(for r in inemaccbot explicavideos refazvideo rtex r7ex eventosextremospub finviral futviral contaviral saudeviral advviral yt-pub-x3 inemavox; do
     [[ -d "$projetos/$r/.git" ]] && git -C "$projetos/$r" grep -ohE '/home/[A-Za-z0-9_.-]+/projetos' -- ':!*.md' ':!*.html' ':!*.json' ':!*.jsonl' ':!*.txt' 2>/dev/null || true
   done | sed 's|/projetos$||' | sort | uniq -c | sort -rn | awk 'NR==1{print $2}')"
@@ -66,7 +66,7 @@ fi
 motor="$(campo .env CAIXA_MOTOR)"; printf 'Motor da caixa: %s (imagem: Codex)\n' "${motor:-codex}"
 if [[ "${motor:-codex}" == claude ]]; then configurado 'Login do Claude (token da assinatura)' CLAUDE_CODE_OAUTH_TOKEN .env; fi
 for item in GROQ_API_KEY HEYGEN_API_KEY ELEVENLABS_API_KEY FISH_AUDIO_API_KEY; do
-    configurado "$item" "$item" .env "$projetos/wifi/.env" "$home_caixa/.config/inema/.env" "$home_caixa/.config/inema/openpcbotv2.env"
+    configurado "$item" "$item" .env "$projetos/wifi/.env" "$home_caixa/.config/arckhe/.env" "$home_caixa/.config/arckhe/openpcbotv2.env"
 done
 
 printf '\nEstado do container\n'
@@ -103,13 +103,13 @@ print(\"Login OAuth do HeyGen: \" + (\"arquivo presente\" if oauth else \"penden
     if [ -n "${MOTORES_TIMERS:-}" ]; then echo "Horários: há grupos habilitados"; else echo "Horários: desligados"; fi
     codex login status >/dev/null 2>&1 && echo "Codex: login presente" || echo "Codex: login pendente"
     python3 -c "import importlib.util as u; print(\"Edge TTS: \" + (\"presente\" if u.find_spec(\"edge_tts\") else \"ausente\"))"
-    for pasta in "${KOKORO_DIR:-$HOME/.local/state/inema-motores/kokoro}" /opt/kokoro; do
+    for pasta in "${KOKORO_DIR:-$HOME/.local/state/arckhe-motores/kokoro}" /opt/kokoro; do
         if [ -s "$pasta/kokoro-v1.0.onnx" ] && [ -s "$pasta/voices-v1.0.bin" ]; then echo "Modelo Kokoro: presente"; break; fi
         if [ "$pasta" = /opt/kokoro ]; then echo "Modelo Kokoro: pendente de download"; fi
     done
     ps -eo args | awk '"'"'
         /^node dist\/index.js$/ {bot=1}
-        /^python3 .*inema-whisper-groq / {groq=1}
+        /^python3 .*arckhe-whisper-groq / {groq=1}
         /^python3 hub.py$/ {x3=1}
         /^python3 dashboard\/server.py / {painel=1}
         END {

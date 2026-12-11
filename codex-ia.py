@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""inema-codex-ia — versão "da caixa" dos ia.yaml dos motores, sem mexer nos repos.
+"""arckhe-codex-ia — versão "da caixa" dos ia.yaml dos motores, sem mexer nos repos.
 
 Cada motor (rtex/producao, eventosextremospub/auto, finviral/auto…) escolhe o
 provedor por etapa no seu ia.yaml, e o ia_motor.py aceita trocar o arquivo pela
@@ -17,7 +17,7 @@ Motor da caixa (CAIXA_MOTOR, Nei 07/12/2026: "um repo, Claude ou Codex"):
           só). Reserva: o Codex no nível EXECUTOR, se o modelos.env tiver o modelo.
 API continua proibida: nada aqui liga `api.autorizada`.
 
-Uso: inema-codex-ia [--motor codex|claude] <raiz-dos-projetos> <pasta-de-saida> <repo/pasta> [...]
+Uso: arckhe-codex-ia [--motor codex|claude] <raiz-dos-projetos> <pasta-de-saida> <repo/pasta> [...]
 """
 import os
 import re
@@ -29,7 +29,7 @@ import yaml
 
 def modelos_env():
     env = {}
-    arq = Path(os.environ.get('INEMA_MODELOS_ENV', Path.home() / '.config/inema/modelos.env'))
+    arq = Path(os.environ.get('INEMA_MODELOS_ENV', Path.home() / '.config/arckhe/modelos.env'))
     try:
         for linha in arq.read_text().splitlines():
             m = re.match(r'\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$', linha)
@@ -105,7 +105,7 @@ def main(argv):
         d = converter(yaml.safe_load(origem.read_text()))
         repo, pasta = Path(alvo).parts[0], Path(alvo).parts[-1]
         destino = saida / f'{repo}-{pasta}.yaml'
-        destino.write_text(f'# GERADO por inema-codex-ia --motor {motor} a partir de {origem} — não editar\n'
+        destino.write_text(f'# GERADO por arckhe-codex-ia --motor {motor} a partir de {origem} — não editar\n'
                            + yaml.safe_dump(d, allow_unicode=True, sort_keys=False))
         chave = 'INEMA_IA_CONFIG_' + re.sub(r'[^A-Z0-9]', '_', (repo + '_' + pasta).upper())
         print(f'export {chave}={destino}')

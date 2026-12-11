@@ -5,7 +5,7 @@ A versão fica em `VERSION`.
 
 ## 1.2.4 — 07/12/2026
 - **Instalação nova:** o `.env` do bot gerado pelo `preparar-clone.sh nova` segue o mesmo home de dentro da caixa
-  (`INEMA_HOME_CAIXA`); antes ficava em `/home/inema` mesmo quando a caixa usava outro home. Testado numa pasta de
+  (`INEMA_HOME_CAIXA`); antes ficava em `/home/arckhe` mesmo quando a caixa usava outro home. Testado numa pasta de
   rascunho: caixa e bot com o mesmo caminho, `docker compose config` resolve os valores. `diagnostico.sh` avisa se o
   `PROJETOS_DIR` do bot não bate com a caixa; README explica para quem copia à mão.
 - `sincronizar.sh` cria os arquivos-alvo do inemavox antes do `chown` (sem eles o Docker cria como root).
@@ -19,13 +19,13 @@ A versão fica em `VERSION`.
   refeitos pelo Codex: 7 sistemas, "Claude ou Codex" e o endereço novo. Prompt de instalação idem.
 
 ## 1.2.1 — 07/12/2026
-- **Repo renomeado para `inemaccbot-vps-docker`** (Nei). Guia novo: https://inematds.github.io/inemaccbot-vps-docker/guia/
+- **Repo renomeado para `inemaccbot-vps-docker`** (Nei). Guia novo: https://linnoff88-dev.github.io/arckhe-inemaccbot-vps-docker/guia/
   (o endereço antigo do GitHub Pages não redireciona).
-- **Sem nome de pessoa no repo:** o usuário da caixa é `inema` e o home de dentro é `INEMA_HOME_CAIXA`
-  (padrão `/home/inema`). Motores com home fixo no código: `INEMA_HOME_CAIXA=<esse home>` no `.env`;
+- **Sem nome de pessoa no repo:** o usuário da caixa é `arckhe` e o home de dentro é `INEMA_HOME_CAIXA`
+  (padrão `/home/arckhe`). Motores com home fixo no código: `INEMA_HOME_CAIXA=<esse home>` no `.env`;
   o `preparar-clone.sh` detecta e grava, o `diagnostico.sh` avisa. `INEMA_HOME_HOST` virou obrigatório.
   `sincronizar.sh` lê `VPS_HOME`/`VPS_USUARIO` do `vps.local`. Crontab usa `$HOME/projetos`.
-- Imagem testada nos dois homes (`/home/inema` e o legado): usuário, home, Chromium e Claude Code.
+- Imagem testada nos dois homes (`/home/arckhe` e o legado): usuário, home, Chromium e Claude Code.
 
 ## 1.1.1 — 07/12/2026
 - Guia (PT/EN/ES) e README: seção "O que tem na caixa", robô por robô (o que faz e como chama), com link no menu.
@@ -35,13 +35,13 @@ A versão fica em `VERSION`.
   `claude` põe bot, roteiros, críticos, revisão visual e tradução no Claude Code da assinatura
   (`CLAUDE_CODE_OAUTH_TOKEN` do `claude setup-token`); imagem e MCP do Metricool ficam no Codex.
 - Imagem Docker com Claude Code 2.1.337 (`claude-real`) e o `claude-caixa.sh` em `/usr/local/bin/claude`.
-- `inema-codex-ia --motor claude|codex`: as 16 conversões (8 motores × 2) validadas pelo `carregar()` de cada motor.
+- `arckhe-codex-ia --motor claude|codex`: as 16 conversões (8 motores × 2) validadas pelo `carregar()` de cada motor.
 - Entrypoint confere os logins do motor; `diagnostico.sh` mostra o motor; `modelos.env.exemplo` com os níveis `INEMA_CLAUDE_*`.
 
 ## 1.0.0 — 07/12/2026
 - Repo próprio do pacote Docker da VPS, que morava em `inemaccbot/deploy/docker` (inemaccbot 0.38.15).
   Mora em `<projetos>/inemaccbot-vps-docker`, ao lado do bot; o `preparar-clone.sh` clona o `inemaccbot` se faltar.
-  Mesmo nome de projeto Compose (`inema-motores`): volumes e logins continuam ao migrar.
+  Mesmo nome de projeto Compose (`arckhe-motores`): volumes e logins continuam ao migrar.
 - refazvideo com os recursos dos outros motores: `baixar-vps.py` e `transcrever-vps.py` entram por bind-mount
   sobre `inemavox/baixar_v1.py` e `transcrever_v1.py` (mesma linha de comando; yt-dlp e Whisper residente 7871).
 - explicavideos (e o render do refazvideo) pela 7871: `EXPLICA_TRANSCRITOR=residente` (explicavideos 2.41.18).

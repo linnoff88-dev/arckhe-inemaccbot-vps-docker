@@ -1,5 +1,5 @@
 #!/bin/bash
-# sincronizar.sh — leva da spark para uma VPS (padrão: a do vps.local) o código dos repos que o inema-motores usa
+# sincronizar.sh — leva da spark para uma VPS (padrão: a do vps.local) o código dos repos que o arckhe-motores usa
 # e este pacote Docker. Só código: sem mídia, sem estado, sem node_modules (o
 # container compila para x86), sem o .env/banco do bot e sem .git/config (a VPS
 # tem remotos/chaves próprios — ver wifi/VPS6-MIGRACAO.md).
@@ -17,8 +17,8 @@ LOCAL="${VPS_LOCAL:-$(dirname "$0")/vps.local}"
 VPS="${VPS:?defina VPS=root@<ip> em vps.local}"
 CHAVE="${CHAVE:?defina CHAVE=<arquivo da chave ssh> em vps.local}"
 # Na VPS: VPS_HOME (home do dono dos repos) e VPS_USUARIO também podem vir do vps.local.
-VPS_HOME="${VPS_HOME:-/home/inema}"
-VPS_USUARIO="${VPS_USUARIO:-inema}"
+VPS_HOME="${VPS_HOME:-/home/arckhe}"
+VPS_USUARIO="${VPS_USUARIO:-arckhe}"
 DEST="$VPS_HOME/projetos"
 SRC="$HOME/projetos"
 SSH="ssh -i $CHAVE -o ConnectTimeout=15"
@@ -26,7 +26,7 @@ SSH="ssh -i $CHAVE -o ConnectTimeout=15"
 SECO="--dry-run"; [ "${1:-}" = "--aplicar" ] && SECO=""
 
 REPOS=(inemaccbot inemaccbot-vps-docker promoavatar explicavideos refazvideo rtex r7ex radar-viral eventosextremospub
-       finviral saudeviral advviral futviral contaviral inema-design yt-pubx yt-pub-x3)
+       finviral saudeviral advviral futviral contaviral arckhe-design yt-pubx yt-pub-x3)
 
 COMUM=(--exclude=node_modules/ --exclude=.git/config --exclude=__pycache__/ --exclude='*.pyc'
        --exclude=edicoes/ --exclude=output/ --exclude=longrun/ --exclude='*.log'
@@ -56,7 +56,7 @@ for r in "${REPOS[@]}"; do
   rsync -az $SECO --info=stats0,name0 -e "$SSH" "${COMUM[@]}" "${extra[@]}" "$SRC/$r/" "$VPS:$DEST/$r/"
 done
 
-# Do wifi só os scripts (inema-traduz, fila-vaga, avisos) — o resto já está lá desde 04/11.
+# Do wifi só os scripts (arckhe-traduz, fila-vaga, avisos) — o resto já está lá desde 04/11.
 echo "== wifi/scripts"
 rsync -az $SECO -e "$SSH" "${COMUM[@]}" "$SRC/wifi/scripts/" "$VPS:$DEST/wifi/scripts/"
 # Trilhas e efeitos do som viral (explicavideos/engine/v2/som_viral.py lê ~/projetos/biblioteca-sons;
@@ -65,12 +65,12 @@ echo "== biblioteca-sons"
 rsync -az $SECO -e "$SSH" "${COMUM[@]}" "$SRC/biblioteca-sons/" "$VPS:$DEST/biblioteca-sons/"
 # modelos.env: os níveis INEMA_CODEX_* que o ia_motor resolve (a cópia da VPS era de 04/11).
 echo "== modelos.env"
-rsync -az $SECO -e "$SSH" "$HOME/.config/inema/modelos.env" "$VPS:$VPS_HOME/.config/inema/modelos.env"
+rsync -az $SECO -e "$SSH" "$HOME/.config/arckhe/modelos.env" "$VPS:$VPS_HOME/.config/arckhe/modelos.env"
 
 if [ -z "$SECO" ]; then
   # Alvos do bind-mount do inemavox (baixar-vps.py/transcrever-vps.py): sem o arquivo, o Docker cria como root.
   $SSH "$VPS" "mkdir -p $DEST/inemavox && touch $DEST/inemavox/baixar_v1.py $DEST/inemavox/transcrever_v1.py"
-  $SSH "$VPS" "chown -R $VPS_USUARIO:$VPS_USUARIO $DEST $VPS_HOME/.config/inema"
+  $SSH "$VPS" "chown -R $VPS_USUARIO:$VPS_USUARIO $DEST $VPS_HOME/.config/arckhe"
   echo "pronto. Na VPS: cd $DEST/inemaccbot-vps-docker && docker compose up -d --build"
 else
   echo "(dry-run — repita com --aplicar)"

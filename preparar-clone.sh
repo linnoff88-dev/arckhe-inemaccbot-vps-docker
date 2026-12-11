@@ -9,7 +9,7 @@ Uso:
   ./preparar-clone.sh atualizar [--motores]
 
 Cada caixa nova deve ficar em uma pasta de projetos própria.
-Padrão: inema-motores, portas locais 8202 e 8090.
+Padrão: arckhe-motores, portas locais 8202 e 8090.
 USO
 }
 
@@ -24,18 +24,18 @@ bot="$projetos/inemaccbot"
 # O pacote (inemaccbot-vps-docker) mora ao lado do bot: <projetos>/inemaccbot-vps-docker e <projetos>/inemaccbot.
 [[ "$(basename "$pasta")" == inemaccbot-vps-docker ]] || erro 'Clone este pacote como <projetos>/inemaccbot-vps-docker.'
 if [[ ! -e "$bot" ]]; then
-    git clone --depth 1 --filter=blob:none https://github.com/inematds/inemaccbot.git "$bot"
+    git clone --depth 1 --filter=blob:none https://github.com/linnoff88-dev/inemaccbot.git "$bot"
 fi
 [[ "$(git -C "$bot" rev-parse --show-toplevel 2>/dev/null)" == "$bot" ]] ||
     erro "Este procedimento exige um clone Git do inemaccbot em $bot."
 [[ "$(id -u)" != 0 && "$(id -g)" != 0 ]] || erro 'Use o usuário normal que possui os clones e acessa o Docker.'
 command -v python3 >/dev/null || erro 'Instale python3 no host para gerar os catálogos.'
-exec 9>"$projetos/.inema-preparacao.lock"
+exec 9>"$projetos/.arckhe-preparacao.lock"
 flock -n 9 || erro 'Já existe uma preparação em andamento nesta pasta.'
 
 if [[ "$modo" == nova ]]; then
     [[ $# == 0 || $# == 1 || $# == 3 ]] || { uso; exit 2; }
-    nome="${1:-inema-motores}"
+    nome="${1:-arckhe-motores}"
     videos="${2:-8202}"
     painel="${3:-8090}"
     [[ "$nome" =~ ^[a-z0-9][a-z0-9-]{0,62}$ ]] || erro 'Use até 63 caracteres no nome: letras minúsculas, números e hífen.'
@@ -57,7 +57,7 @@ else
 fi
 
 repos=(promoavatar explicavideos refazvideo rtex r7ex eventosextremospub finviral saudeviral
-       advviral futviral contaviral inema-design yt-pubx yt-pub-x3)
+       advviral futviral contaviral arckhe-design yt-pubx yt-pub-x3)
 for repo in "${repos[@]}"; do
     destino="$projetos/$repo"
     if [[ -d "$destino" ]]; then
@@ -71,7 +71,7 @@ for repo in "${repos[@]}"; do
         fi
         continue
     fi
-    git clone --depth 1 --filter=blob:none "https://github.com/inematds/$repo.git" "$destino"
+    git clone --depth 1 --filter=blob:none "https://github.com/linnoff88-dev/$repo.git" "$destino"
 done
 
 for arquivo in explicavideos/engine/heygen-studio.mjs explicavideos/engine/heygen-estudio-baixar.mjs \
@@ -99,10 +99,10 @@ home_fixo() {
 }
 
 if [[ "$modo" == nova ]]; then
-    home_caixa="$projetos/.inema-home"
+    home_caixa="$projetos/.arckhe-home"
     umask 077
-    mkdir -p "$home_caixa"/{.codex,.config/inema,.config/yt-pubx,.config/yt-pub-x3,.claude/skills,.cache/inemaccbot}
-    modelos="$home_caixa/.config/inema/modelos.env"
+    mkdir -p "$home_caixa"/{.codex,.config/arckhe,.config/yt-pubx,.config/yt-pub-x3,.claude/skills,.cache/inemaccbot}
+    modelos="$home_caixa/.config/arckhe/modelos.env"
     if [[ ! -e "$modelos" && ! -L "$modelos" ]]; then
         cp "$pasta/modelos.env.exemplo" "$modelos"
     fi
@@ -110,11 +110,11 @@ if [[ "$modo" == nova ]]; then
         cat "$pasta/env.exemplo"
         fixo="$(home_fixo "$projetos")"
         printf "\nINEMA_INSTANCIA=%s\nINEMA_HOME_HOST='%s'\nINEMA_HOME_CAIXA=%s\nINEMA_UID=%s\nINEMA_GID=%s\n" \
-            "$nome" "$home_caixa" "${fixo:-/home/inema}" "$(id -u)" "$(id -g)"
+            "$nome" "$home_caixa" "${fixo:-/home/arckhe}" "$(id -u)" "$(id -g)"
         printf 'INEMA_PORTA_VIDEOS=%s\nINEMA_PORTA_X3=%s\n' "$videos" "$painel"
     } > "$pasta/.env"
     # Os caminhos do bot seguem o home de dentro da caixa (o mesmo INEMA_HOME_CAIXA gravado acima).
-    sed -e 's|^PUBLICO_URLS=.*|PUBLICO_URLS=|' -e "s|/home/inema/|${fixo:-/home/inema}/|g" \
+    sed -e 's|^PUBLICO_URLS=.*|PUBLICO_URLS=|' -e "s|/home/arckhe/|${fixo:-/home/arckhe}/|g" \
         "$pasta/env.bot.exemplo" > "$bot/.env"
 fi
 

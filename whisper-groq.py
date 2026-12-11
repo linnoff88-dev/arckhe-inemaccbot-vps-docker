@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""inema-whisper-groq — o "Whisper residente" da VPS6 (sem GPU), na mesma porta e no mesmo contrato do
+"""arckhe-whisper-groq — o "Whisper residente" da VPS6 (sem GPU), na mesma porta e no mesmo contrato do
 inemavox/whisper_daemon.py, transcrevendo pelo Groq whisper-large-v3-turbo (Nei, 02/12/2026: liberou Groq
 para a VPS6, pediu o menor custo; US$ 0,04/h). Whisper local em CPU foi avaliado e descartado (Nei, 07/12/2026:
 precisa de memória demais na VPS).
@@ -10,7 +10,7 @@ precisa de memória demais na VPS).
 
 Quem usa: rtex/r7ex/cardshorts (procuram 127.0.0.1:7871 antes do Whisper local), o transcrever_v1.py da VPS
 (refazvideo) e o explicavideos com EXPLICA_TRANSCRITOR=residente.
-A chave GROQ_API_KEY é lida em runtime dos .env de ~/.config/inema (nunca impressa).
+A chave GROQ_API_KEY é lida em runtime dos .env de ~/.config/arckhe (nunca impressa).
 Liga: o entrypoint sobe quando WHISPER_GROQ=1 (padrão do compose da VPS).
 """
 import json, os, re, subprocess, sys, tempfile, uuid, urllib.request
@@ -18,8 +18,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 MODELO = os.environ.get('WHISPER_GROQ_MODELO', 'whisper-large-v3-turbo')
-ENVS = [os.environ.get('GROQ_ENV_PATH', ''), str(Path.home() / '.config/inema/.env'),
-        str(Path.home() / '.config/inema/openpcbotv2.env')]
+ENVS = [os.environ.get('GROQ_ENV_PATH', ''), str(Path.home() / '.config/arckhe/.env'),
+        str(Path.home() / '.config/arckhe/openpcbotv2.env')]
 LIMITE_GROQ = 20 * 1024 * 1024   # o Groq recusa arquivo grande; acima disso vai em mp3 mono 16 kHz 32 kbps
 
 
@@ -34,7 +34,7 @@ def chave():
                     return m.group(1).strip('"\' ')
         except OSError:
             pass
-    raise RuntimeError('GROQ_API_KEY ausente em ~/.config/inema')
+    raise RuntimeError('GROQ_API_KEY ausente em ~/.config/arckhe')
 
 
 def _cabe_no_groq(audio, tmp):
@@ -85,7 +85,7 @@ def groq(audio, lang, words, prompt):
                   f'Content-Type: application/octet-stream\r\n\r\n').encode() + Path(arq).read_bytes() + f'\r\n--{b}--\r\n'.encode()
     req = urllib.request.Request('https://api.groq.com/openai/v1/audio/transcriptions', data=corpo, method='POST',
                                  headers={'Authorization': f'Bearer {chave()}', 'Content-Type': f'multipart/form-data; boundary={b}',
-                                          'User-Agent': 'inema-whisper-groq'})
+                                          'User-Agent': 'arckhe-whisper-groq'})
     r = json.loads(urllib.request.urlopen(req, timeout=600).read())
     pals = [{'word': w['word'].strip(), 'start': round(w['start'], 3), 'end': round(w['end'], 3)}
             for w in r.get('words', []) if w.get('word', '').strip()]

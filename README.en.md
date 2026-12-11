@@ -1,9 +1,12 @@
 # inemaccbot-vps-docker — inemaccbot + video engines in a Docker container on the VPS, via Claude or Codex
 
+![ARCKHÉ AI](capa/capa.png)
+
+
 [Português](README.md) · [Español](README.es.md)
 
 This is the **VPS package** (Nei, 12/07/2026: "an inemaccbot in a separate project for docker"). There
-is still only one bot, in the [`inemaccbot`](https://github.com/inematds/inemaccbot) repo: this repo provides the Docker
+is still only one bot, in the [`inemaccbot`](https://github.com/linnoff88-dev/inemaccbot) repo: this repo provides the Docker
 box, the VPS catalogs and the **replacements** for what the VPS lacks (GPU, inemavox, inemaimg), mounted
 on top of the engines without changing their repos. It lives next to the bot: `<projetos>/inemaccbot-vps-docker` and
 `<projetos>/inemaccbot`.
@@ -15,15 +18,15 @@ HeyGen subscription credits** and **images via Codex `image_gen`**. In 1.1.0 (12
 gained the **`CAIXA_MOTOR=claude|codex`** switch: a single repo, with the "brain" chosen per box
 (see [Box engine](#motor-da-caixa-claude-ou-codex)).
 
-📖 Beginner's guide ("Factory in a box", PT/EN/ES): https://inematds.github.io/inemaccbot-vps-docker/guia/
+📖 Beginner's guide ("Factory in a box", PT/EN/ES): https://linnoff88-dev.github.io/arckhe-inemaccbot-vps-docker/guia/
 
 [Installation prompt to copy](PROMPT-INSTALACAO.md)
 
-- **Where:** VPS6 (4 vCPU, 15 GB, no GPU; IP and key in `~/projetos/wifi/VPS.md`, outside this public repo), container `inema-motores`.
+- **Where:** VPS6 (4 vCPU, 15 GB, no GPU; IP and key in `~/projetos/wifi/VPS.md`, outside this public repo), container `arckhe-motores`.
 - **AI:** `CAIXA_MOTOR=codex` (default: everything via Codex, ChatGPT subscription, `~/.codex` mounted) or `CAIXA_MOTOR=claude` (everything via the subscription's Claude Code, images via Codex).
   There is no Claude in the container: `claude` is a warning that exits with 127 and says which step to change.
 - **Code:** the clones live in the projects folder you choose on the host. In the box, they
-  are mounted at `/home/inema/projetos` (`INEMA_HOME_CAIXA`), the path the engines expect.
+  are mounted at `/home/arckhe/projetos` (`INEMA_HOME_CAIXA`), the path the engines expect.
 
 ## Create or update via Git clone
 
@@ -35,7 +38,7 @@ with access to Docker.
 ```bash
 mkdir -p ~/caixas/video-1
 cd ~/caixas/video-1
-git clone https://github.com/inematds/inemaccbot-vps-docker.git
+git clone https://github.com/linnoff88-dev/arckhe-inemaccbot-vps-docker.git
 cd inemaccbot-vps-docker
 ./diagnostico.sh
 ./preparar-clone.sh nova video-1 8202 8090
@@ -43,7 +46,7 @@ cd inemaccbot-vps-docker
 
 The setup clones the bot (`inemaccbot`, next to this folder) and the public engines, generates the catalogs and creates both `.env` files.
 The Codex login, keys and profiles for this installation live in
-`~/caixas/video-1/.inema-home`. The setup command does not start the box.
+`~/caixas/video-1/.arckhe-home`. The setup command does not start the box.
 
 Review the CPU and RAM limits in the Docker `.env`. If you are going to enable Telegram,
 set your own token and the allowed chats in the bot's `.env`. Then:
@@ -93,15 +96,15 @@ the local port of the chosen box.
 ### Move a box from the old folder (`inemaccbot/deploy/docker`) to this repo
 
 Until 12/07/2026 the package lived in `inemaccbot/deploy/docker`. The Compose project name is the same
-(`inema-motores`), so volumes (HeyGen OAuth login, state, queues) stay the same.
+(`arckhe-motores`), so volumes (HeyGen OAuth login, state, queues) stay the same.
 
 ```bash
-cd ~/projetos && git clone https://github.com/inematds/inemaccbot-vps-docker.git   # ou ./sincronizar.sh da spark
+cd ~/projetos && git clone https://github.com/linnoff88-dev/arckhe-inemaccbot-vps-docker.git   # ou ./sincronizar.sh da spark
 cp inemaccbot/deploy/docker/.env inemaccbot-vps-docker/.env                       # segredos da caixa
 # in the copied .env: INEMA_HOME_HOST=<repo owner home> and INEMA_HOME_CAIXA=<the same in-box path
 # the old box used>, so nothing moves (./diagnostico.sh warns if missing)
-docker exec inema-motores ls ~/.local/state/inema-motores/ >/dev/null      # caixa no ar?
-# antes de recriar: nenhum render em voo (bot: /status; ou docker top inema-motores)
+docker exec arckhe-motores ls ~/.local/state/arckhe-motores/ >/dev/null      # caixa no ar?
+# antes de recriar: nenhum render em voo (bot: /status; ou docker top arckhe-motores)
 cd inemaccbot/deploy/docker && docker compose down
 cd ~/projetos/inemaccbot-vps-docker && python3 catalogos-vps.py && docker compose up -d --build
 ./diagnostico.sh
@@ -125,9 +128,9 @@ cd ~/projetos/inemaccbot-vps-docker && python3 catalogos-vps.py && docker compos
 | **Publishing** | | |
 | yt-pub-x3 | single YouTube publishing queue + 8090 dashboard | `X3=1`; simulation until `X3_PUBLICAR=1` and one channel |
 | **Support** | | |
-| inema-design, yt-pubx, biblioteca-sons | branding, YouTube upload, music and sound effects | used by the robots |
+| arckhe-design, yt-pubx, biblioteca-sons | branding, YouTube upload, music and sound effects | used by the robots |
 
-Guides for each one: `https://inematds.github.io/<repo>/guia/`.
+Guides for each one: `https://linnoff88-dev.github.io/arckhe-inemaccbot-vps-docker/<repo>/guia/`.
 
 ## What runs inside
 
@@ -136,14 +139,14 @@ Guides for each one: `https://inematds.github.io/<repo>/guia/`.
 | inemaccbot | main process (`node dist/index.js`) | `MOTOR_PADRAO=codex` (runner `codex exec`) |
 | promoavatar, rtex, r7ex, explicavideo | bot flows (`/promoavatar`, `/rtex`, `/r7ex`, `/explicavideo`) | agent phases via the bot's engine; `rtex/producao/ia.yaml` and `r7ex/producao/ia.yaml` converted; explicavideos critics with `CRITICO_MOTOR=codex` |
 | rtex and r7ex production | timers `rtex-producao` and `r7ex-producao` (group `producao`, every 5 min) | without this group in `MOTORES_TIMERS`, `/rtex` and `/r7ex` stop at the `producao` phase. Production ends at `na_fila`; the channel queue does not run in the container |
-| images | `gen-imagem.py` from promoavatar and from the `reel-edita-inema` skill replaced by `gen-imagem-codex.py` (bind-mount) | Codex `image_gen` (subscription); explicavideos, rtex and r7ex already use Codex |
+| images | `gen-imagem.py` from promoavatar and from the `reel-edita-arckhe` skill replaced by `gen-imagem-codex.py` (bind-mount) | Codex `image_gen` (subscription); explicavideos, rtex and r7ex already use Codex |
 | refazvideo | new bot skill (`/refazvideo … \| avatar=sim`, proposed rule: needs Nei's OK) | Codex agent following `refazvideo/AGENTS.md`; without `avatar=sim` it stops at the HeyGen gate |
 | eventosextremos | `clima*` timers (supercronic) | `eventosextremospub/auto/ia.yaml` converted |
 | radar-viral | `radar-viral` timer + the 5 niches (fin, fut, conta, saúde, adv) | `*/auto/ia.yaml` converted |
-| central translator | `inema-traduz` | `INEMA_TRADUCAO_MOTOR=codex` |
+| central translator | `arckhe-traduz` | `INEMA_TRADUCAO_MOTOR=codex` |
 
-The `ia.yaml` conversion is done at boot by `inema-codex-ia` (copy in
-`~/.local/state/inema-motores/ia/`, referenced by `INEMA_IA_CONFIG_<REPO>_<PASTA>`): the repos
+The `ia.yaml` conversion is done at boot by `arckhe-codex-ia` (copy in
+`~/.local/state/arckhe-motores/ia/`, referenced by `INEMA_IA_CONFIG_<REPO>_<PASTA>`): the repos
 don't change and spark keeps its own configuration.
 
 ## Box engine: Claude or Codex
@@ -155,14 +158,14 @@ The only difference between the two boxes is the "brain"; replacements, sync, x3
 |---|---|---|
 | Bot (skills and agent phases) | Codex | Claude Code |
 | Engine scripts, critics and visual review (`ia.yaml`) | Codex | Claude (`EXECUTOR` level from `modelos.env`), fallback to Codex |
-| Translator (`inema-traduz`) and explicavideos critic | Codex | Claude Sonnet 5.5 / Opus 5.5 |
+| Translator (`arckhe-traduz`) and explicavideos critic | Codex | Claude Sonnet 5.5 / Opus 5.5 |
 | Image (`image_gen`) and Metricool MCP | Codex | **Codex** |
 | `claude` on PATH | warning that fails (`claude-desativado`) | real Claude Code (`claude-real`) |
 | Logins | Codex | Claude (token) **and** Codex (images only) |
 | Usage limit | Codex account, separate | **the same Claude account as your sessions**: what the box spends comes out of your limit |
 
 How it works: `claude-caixa.sh` takes `/usr/local/bin/claude` and chooses based on `CAIXA_MOTOR`; the
-entrypoint generates the engine's `ambiente.sh` and runs `inema-codex-ia --motor <motor>`, which rewrites the
+entrypoint generates the engine's `ambiente.sh` and runs `arckhe-codex-ia --motor <motor>`, which rewrites the
 `ia.yaml` files of rtex, r7ex, eventos and the 5 virals (the image and MCP steps always stay on Codex).
 
 Enabling Claude in a box (subscription; never an API key):
@@ -192,7 +195,7 @@ On a new installation, create the Docker `.env` from `env.exemplo` and the bot's
 files on updates. For a VPS with 2 GB and 1 CPU, use, for example, `MOTORES_MEMORIA=1400m`,
 `MOTORES_CPUS=1.0` and `MOTORES_SHM=256m`.
 
-If you copy `env.bot.exemplo` by hand, replace `/home/inema` with the same path as `INEMA_HOME_CAIXA`: the bot and the box must see the repos in the same place (`./diagnostico.sh` warns).
+If you copy `env.bot.exemplo` by hand, replace `/home/arckhe` with the same path as `INEMA_HOME_CAIXA`: the bot and the box must see the repos in the same place (`./diagnostico.sh` warns).
 
 The Dockerfile is the same on every VPS. The example starts with the avatar on the subscription route
 (`HEYGEN_VIA=creditos`, which only generates after the OAuth login) and with voice, Groq, x3, schedules and
@@ -203,7 +206,7 @@ apply it with `docker compose up -d`.
 |---|---|
 | Telegram bot | Put a VPS-specific token and the allowed chats in the bot's `.env`. If only that file changed, use `docker compose restart`. |
 | Narration | `VOZ_ATIVA=1` and `VOZ_MOTORES=edge` (or the chosen engine). ElevenLabs and Fish need the corresponding key. |
-| Kokoro | If you want the pre-downloaded local model (~340 MB), use `KOKORO_PREINSTALADO=1` before `docker compose up -d --build`. If you'd rather download it later, run `docker compose exec -T motores inema-kokoro` and the files go into the state volume. To use the voice, turn on `VOZ_ATIVA` and select `kokoro`. |
+| Kokoro | If you want the pre-downloaded local model (~340 MB), use `KOKORO_PREINSTALADO=1` before `docker compose up -d --build`. If you'd rather download it later, run `docker compose exec -T motores arckhe-kokoro` and the files go into the state volume. To use the voice, turn on `VOZ_ATIVA` and select `kokoro`. |
 | Image and voice | `HEYGEN_VIA=imagem`, `VOZ_ATIVA=1`, `AVATAR_IMAGEM_VOZ=edge` (or `kokoro`) and `AVATAR_IMAGEM` pointing to an image accessible inside the box. |
 | HeyGen avatar | Choose Studio, prepaid API or subscription credits. See [how to choose avatar and voice](#heygen-estúdio-api-ou-assinatura). |
 | Groq transcription | `WHISPER_GROQ=1` and an authorized Groq key in the private configuration. |
@@ -215,7 +218,7 @@ current image. Run this while the old container is still up:
 
 ```bash
 docker compose exec -T motores sh -c '
-  destino="$HOME/.local/state/inema-motores/kokoro"
+  destino="$HOME/.local/state/arckhe-motores/kokoro"
   mkdir -p "$destino"
   cp -n /opt/kokoro/kokoro-v1.0.onnx /opt/kokoro/voices-v1.0.bin "$destino/"'
 ```
@@ -383,8 +386,8 @@ Reference: [Official CLI authentication](https://github.com/heygen-com/heygen-cl
    don't carry edits from another machine (`sincronizar.sh` no longer copies these files). Check whether the routine or channel
    is already served by another box to avoid duplicate deliveries.
 7. ⚙️ **Run**: the bot handles requests; supercronic fires the timers on spark's schedule
-   (crontab in the America/Sao_Paulo time zone); `inema-timer` logs to `inemaccbot/state/timers/<nome>.log`.
-8. 🧠 **Monitor**: `docker compose logs -f`, `state/timers/*.log`, `docker stats inema-motores`.
+   (crontab in the America/Sao_Paulo time zone); `arckhe-timer` logs to `inemaccbot/state/timers/<nome>.log`.
+8. 🧠 **Monitor**: `docker compose logs -f`, `state/timers/*.log`, `docker stats arckhe-motores`.
 9. 🧠 **Enable the yt-pub-x3 dashboard** (once): password, networks and machine name in this folder's `.env`,
    logins folder on the host, `docker compose up -d --build` and `tailscale serve --bg --tcp 8090 tcp://localhost:8090`.
    Step by step in [yt-pub-x3 in the container](#yt-pub-x3-no-container-painel-canais-e-login).
@@ -398,7 +401,7 @@ Reference: [Official CLI authentication](https://github.com/heygen-com/heygen-cl
 
 ## yt-pub-x3 in the container: dashboard, channels and login
 
-yt-pub-x3 is the engines' publishing queue. Here it runs inside `inema-motores`, with its own
+yt-pub-x3 is the engines' publishing queue. Here it runs inside `arckhe-motores`, with its own
 database (`yt-pub-x3/data/x3.db` on the host): the hub (`hub.py`) and dashboard (`dashboard/server.py 8090 --rede`)
 are started by the entrypoint. It starts **empty** (no channels) and in **simulation** (`X3_PUBLICAR=0`): nothing goes
 to YouTube and the bot delivers as before, because `resolverEntradaX3` only uses x3 when
@@ -454,7 +457,7 @@ View the password (from your machine, with the key that logs into the VPS):
 
 ```bash
 ssh -i ~/.ssh/<chave> root@<ip-da-vps> \
-  grep X3_PAINEL_SENHA ~/projetos/inemaccbot-vps-docker/.env
+  grep X3_PAINEL_SENHA ~/projetos/arckhe-inemaccbot-vps-docker/.env
 ```
 
 Change the password: edit the line in `.env` and run `docker compose up -d`.
@@ -478,7 +481,7 @@ Everything inside the container: `docker compose exec motores bash`, then `cd ~/
    - `destino_id`: the YouTube channel id (`UC…`, at youtube.com/account_advanced). Without it the login
      isn't accepted: it's how x3 checks that you signed in to the right account.
    - `destino_nome`, `url`, `youtube.horarios` (one video per time slot), `youtube.privacy`.
-   - `config_dir: /home/inema/.config/yt-pub-x3/youtube/<canal>`. It must be exactly this folder,
+   - `config_dir: /home/arckhe/.config/yt-pub-x3/youtube/<canal>`. It must be exactly this folder,
      otherwise the dashboard refuses Authenticate ("ainda lê o login da pasta antiga").
    - `rs.provedor: ''` if the channel doesn't schedule on social networks (Metricool comes later).
    - `ativo: false` for now.
@@ -542,14 +545,14 @@ cd ~/projetos/inemaccbot-vps-docker
 docker compose ps                     # Up?
 docker compose logs -f                # boot + bot
 docker compose restart                # depois de mudar .env/token
-docker compose exec motores bash      # entrar (usuário inema)
+docker compose exec motores bash      # entrar (usuário arckhe)
 docker compose exec motores codex login status
 ```
 
 ## Tests done on 12/02/2026 (VPS6)
 
 - Container `Up`, `restart: unless-stopped`, `mem_limit 8g`, `cpus 3`; comes back on its own after `docker restart`.
-- `codex exec` inside the container → `OK` (inematds account). With tools
+- `codex exec` inside the container → `OK` (linnoff88-dev account). With tools
   (`-s danger-full-access`, the mode of the bot's agents and of the `agente` steps): ran `ffmpeg -version`
   and wrote a file in `state/`.
 - `claude --version` → "claude desativado…", exit 127.
@@ -557,7 +560,7 @@ docker compose exec motores codex login status
   skill) and the queue recovery; only stops at `getMe` 401, as expected (the real token is missing).
 - Real `ia_motor.executar` via Codex: rtex `critico`, eventosextremospub `ajuste_visual` (agent),
   finviral and saudeviral `roteiro_curto_diario` → `OK`. explicavideos `critico_motor` → `codex gpt-6.2-sol` → `OK`.
-- `inema-traduz` → translation via Codex.
+- `arckhe-traduz` → translation via Codex.
 - `supercronic -test` → valid crontab. Gatekeeper: with `MOTORES_TIMERS` empty nothing runs; with the group enabled, it runs.
 - `systemd-run` replacement: foreground `--scope`, detached service with `WorkingDirectory`/`--setenv`.
 - Video link: `http://<ip-tailscale>:8202/…` opens via the tailnet; 8202 on the public IP stays closed.
@@ -585,9 +588,9 @@ the avatar goes out **only via the HeyGen API, engine `avatar_iii`**, transcript
 |---|---|---|
 | Bot | ✅ @inemaccvps6bot live; delivery to Nei's chat tested | — |
 | HeyGen avatar | ❌ HeyGen API wallet with **US$ 0.02**; OAuth for the `heygen` CLI (subscription credits) expired, and the CLI isn't on the VPS | top up the wallet **or** `heygen auth login --oauth` (with `HEYGEN_NO_BROWSER=1` the CLI prints the link) with an x86 CLI on the VPS |
-| Voice without GPU | ✅ `inema-voz`: ElevenLabs (Nei's clone), Edge, Kokoro (CPU); Fish has no key on the VPS | — |
-| Video **without** HeyGen (dry run) | ✅ `HEYGEN_VIA=imagem`: still image + `inema-voz` voice instead of the avatar (`AVATAR_IMAGEM_VOZ` picks the engine); tested on 12/03 in rtex, explicavideo and promoavatar | the default stays `api` |
-| Transcription without GPU | ✅ `inema-whisper-groq` on 7871 (Groq turbo) for rtex/r7ex/cardshorts; explicavideos and refazvideo through the same port (`EXPLICA_TRANSCRITOR=residente`, 12/07). Local CPU Whisper discarded (memory) | — |
+| Voice without GPU | ✅ `arckhe-voz`: ElevenLabs (Nei's clone), Edge, Kokoro (CPU); Fish has no key on the VPS | — |
+| Video **without** HeyGen (dry run) | ✅ `HEYGEN_VIA=imagem`: still image + `arckhe-voz` voice instead of the avatar (`AVATAR_IMAGEM_VOZ` picks the engine); tested on 12/03 in rtex, explicavideo and promoavatar | the default stays `api` |
+| Transcription without GPU | ✅ `arckhe-whisper-groq` on 7871 (Groq turbo) for rtex/r7ex/cardshorts; explicavideos and refazvideo through the same port (`EXPLICA_TRANSCRITOR=residente`, 12/07). Local CPU Whisper discarded (memory) | — |
 | inemavox in refazvideo | ✅ `baixar-vps.py` and `transcrever-vps.py` mounted over `inemavox/baixar_v1.py` and `transcrever_v1.py` (same command line; yt-dlp and 7871), tested on 12/07 | — |
 | YouTube download (refazvideo, weather bulletin) | ❌ "not a bot" on every yt-dlp client (default, tv_simply, web_safari, mweb, android_vr — 12/03) | cookies from a logged-in account on the VPS |
 | yt-pub-x3 | ✅ in the container since 12/04: hub + dashboard on 8090 (Tailscale, user `x3`, password in `.env`), its own empty database, **no channel and in simulation** (`X3_PUBLICAR=0`). spark's x3 is unchanged | to publish for real: choose the VPS channels (they leave spark's queue, otherwise two hubs publish to the same channel), add `canais/<canal>.yaml` + login via the dashboard and `X3_PUBLICAR=1` |
@@ -597,7 +600,7 @@ the avatar goes out **only via the HeyGen API, engine `avatar_iii`**, transcript
 
 - **No GPU:** Whisper large-v3, local voice (chatterbox), inemaimg/flux and inemavox don't run
   here. Each one has a replacement in the box: transcription = Groq turbo on 7871 (local CPU Whisper was
-  evaluated and discarded on 12/07/2026: too much memory for the VPS), voice = `inema-voz`, images = Codex
+  evaluated and discarded on 12/07/2026: too much memory for the VPS), voice = `arckhe-voz`, images = Codex
   `image_gen`, inemavox = `baixar-vps.py` + `transcrever-vps.py`.
 - **YouTube blocks VPS6** ("Sign in to confirm you're not a bot", 429 — LIMITES 11/04): affects
   the reference download in refazvideo and data collection for some engines.
@@ -614,7 +617,7 @@ the avatar goes out **only via the HeyGen API, engine `avatar_iii`**, transcript
   Docker; a new profile opens normally. Nei still needs to log in to HeyGen in a new profile on the VPS (display `:99`).
   Until then the studio phases (promoavatar `estudio`, explicavideo/rtex/eventos avatar) stop there.
 - **Manual commands** (`docker compose exec motores …`) don't load the bot's environment: run
-  `. ~/.local/state/inema-motores/ambiente.sh` first, otherwise the rtex critic falls back to the disabled `claude`.
+  `. ~/.local/state/arckhe-motores/ambiente.sh` first, otherwise the rtex critic falls back to the disabled `claude`.
 - **Dry run without HeyGen:** `docker compose exec -e HEYGEN_VIA=imagem -e AVATAR_IMAGEM_VOZ=edge motores …`
   (elevenlabs | edge | kokoro | fish) — works for explicavideos `bot/avatar.sh` and `rtex.py fazer`.
 - **Telethon**: never copy the spark session (AUTH_KEY_DUPLICATED takes both down).
